@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore the Computer Science Department, courses, faculty, activities and academic resources.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Department of Computer Applications</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --surface-alt: #f1f5f9;
+            --text: #0f172a;
+            --muted: #475569;
+            --border: #e2e8f0;
+            --primary: #0284c7;
+            --primary-hover: #0369a1;
+            --hero-bg: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #0369a1 100%);
+            --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+        }
+
+        [data-theme="dark"] {
+            --bg: #090d16;
+            --surface: #111827;
+            --surface-alt: #1e293b;
+            --text: #f1f5f9;
+            --muted: #94a3b8;
+            --border: #1e293b;
+            --primary: #38bdf8;
+            --primary-hover: #7dd3fc;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            transition: background 0.25s, color 0.25s;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font-family: inherit;
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 1.25rem;
+        }
+
+        .container h3 {
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        /* Sticky Header */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: color-mix(in srgb, var(--surface) 88%, transparent);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 68px;
+        }
+
+        .brand {
+            font-weight: 800;
+            font-size: 1.15rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .brand-mark {
+            height: 36px;
+            width: 36px;
+            display: flex;
+            align-items: center;
+        }
+
+        .brand-mark img {
+            height: 100%;
+            width: 100%;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+
+        [data-theme="dark"] .brand-badge {
+            color: #090d16;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+        }
+
+        nav a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--muted);
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        .theme-btn {
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 0.45rem 0.75rem;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: var(--hero-bg);
+            color: #fff;
+            padding: 4.5rem 0;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: rgba(56, 189, 248, 0.18);
+            color: #7dd3fc;
+            padding: 0.3rem 0.85rem;
+            border-radius: 99px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 4vw, 3.1rem);
+            font-weight: 800;
+            line-height: 1.18;
+            max-width: 720px;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            color: #cbd5e1;
+            max-width: 620px;
+            font-size: 1.05rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.85rem;
+            margin-bottom: 3rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            padding: 0.75rem 1.35rem;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.92rem;
+            cursor: pointer;
+            border: none;
+            transition: 0.2s;
+        }
+
+        .btn-primary {
+            background: #38bdf8;
+            color: #0f172a;
+        }
+
+        .btn-primary:hover {
+            background: #7dd3fc;
+        }
+
+        .btn-outline {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.18);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            padding-top: 2rem;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.06);
+            padding: 1rem;
+            border-radius: 14px;
+        }
+
+        .stat-card strong {
+            display: block;
+            font-size: 1.65rem;
+            color: #38bdf8;
+        }
+
+        .stat-card span {
+            font-size: 0.82rem;
+            color: #cbd5e1;
+        }
+
+        /* Sections & Cards */
+        section {
+            padding: 4rem 0;
+        }
+
+        .section-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .section-head h2 {
+            font-size: 1.85rem;
+            font-weight: 800;
+        }
+
+        .section-head p {
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .card:hover {
+            border-color: var(--primary);
+        }
+
+        .pill {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.22rem 0.65rem;
+            border-radius: 8px;
+            background: var(--surface-alt);
+            color: var(--primary);
+            margin-bottom: 0.65rem;
+        }
+
+        /* Tabs & Filter Controls */
+        .tab-group,
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tab-btn,
+        .filter-btn {
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--muted);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .tab-btn.active,
+        .filter-btn.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        [data-theme="dark"] .tab-btn.active,
+        [data-theme="dark"] .filter-btn.active {
+            color: #090d16;
+        }
+
+        .search-input {
+            padding: 0.55rem 0.95rem;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text);
+            font-size: 0.88rem;
+            min-width: 240px;
+        }
+
+        /* Faculty Avatar & List */
+        .faculty-top {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: var(--primary);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        [data-theme="dark"] .avatar {
+            color: #090d16;
+        }
+
+        .clean-list {
+            list-style: none;
+            margin-top: 0.85rem;
+            display: grid;
+            gap: 0.45rem;
+            font-size: 0.88rem;
+            color: var(--muted);
+        }
+
+        .clean-list li::before {
+            content: "✓ ";
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        /* Contact Form */
+        .form-grid {
+            display: grid;
+            gap: 1rem;
+            max-width: 640px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+
+        .field label {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--muted);
+        }
+
+        .field input,
+        .field select,
+        .field textarea {
+            padding: 0.7rem 0.9rem;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text);
+            font-size: 0.92rem;
+        }
+
+        .error-msg {
+            color: #e11d48;
+            font-size: 0.78rem;
+            display: none;
+        }
+
+        .success-box {
+            display: none;
+            padding: 1rem;
+            border-radius: 12px;
+            background: rgba(16, 185, 129, 0.14);
+            border: 1px solid #10b981;
+            color: #059669;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-top: 1rem;
+        }
+
+        /* Modal */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(9, 13, 22, 0.72);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            z-index: 100;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            max-width: 480px;
+            width: 100%;
+            padding: 1.75rem;
+            box-shadow: var(--shadow);
+        }
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 2rem 0;
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 680px) {
+            nav a {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Sticky Header -->
+    <header>
+        <div class="container nav-wrap">
+            <a href="#home" class="brand">
+                <span class="brand-mark university-mark"><img src="./logo.jpg" alt=""></span>
+                Odisha University of Technology and Research</a>
+            <nav>
+                <a href="#courses">Courses</a>
+                <a href="#faculty">Faculty</a>
+                <a href="#events">Events</a>
+                <a href="#contact">Contact</a>
+                <button id="themeToggle" class="theme-btn" aria-label="Toggle color theme">🌙 Dark</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>Department of Computer Applications</h1>
+            <span class="hero-tag">Fall 2026 Admissions & Research Open</span>
+            <h3>Shaping the Next Era of Computing & Intelligent Systems</h3>
+            <p>The Department of Computer Applications combines rigorous algorithmic foundations with hands-on
+                research in AI, Cybersecurity, and Distributed Cloud Systems.</p>
+            <div class="hero-actions">
+                <a href="#courses" class="btn btn-primary">Explore Courses</a>
+                <a href="#faculty" class="btn btn-outline">Meet Our Faculty</a>
+            </div>
+            <div class="stats">
+                <div class="stat-card"><strong>100+</strong><span>Active Students</span></div>
+                <div class="stat-card"><strong>15+</strong><span> Faculty Members</span></div>
+                <div class="stat-card"><strong>8+</strong><span>Course Endowments</span></div>
+                <div class="stat-card"><strong>96%</strong><span>Placement & Grad Rate</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Offered Section -->
+    <section id="courses">
+        <div class="container">
+            <div class="section-head">
+                <div>
+                    <h2>Courses Offered</h2>
+                    <p>Core foundational subjects, systems engineering, and hands-on capstone project work.</p>
+                </div>
+            </div>
+            <div class="grid-3" id="coursesGrid"></div>
+        </div>
+    </section>
+
+    <!-- Faculty Directory Section -->
+    <section id="faculty" style="background: var(--surface-alt);">
+        <div class="container">
+            <div class="section-head">
+                <div>
+                    <h2>Faculty Directory</h2>
+                    <p>Search by name or filter by research specialization.</p>
+                </div>
+                <div class="filter-bar">
+                    <input type="text" id="facultySearch" class="search-input"
+                        placeholder="Search faculty name or topic...">
+                    <button class="filter-btn active" data-area="All">All</button>
+                    <button class="filter-btn" data-area="AI/ML">AI / ML</button>
+                    <button class="filter-btn" data-area="Security">Security</button>
+                    <button class="filter-btn" data-area="Systems">Systems</button>
+                </div>
+            </div>
+            <div class="grid-3" id="facultyGrid"></div>
+        </div>
+    </section>
+
+    <!-- Upcoming Events & Notices Section -->
+    <section id="events">
+        <div class="container">
+            <div class="section-head">
+                <div>
+                    <h2>Upcoming Events & Notices</h2>
+                    <p>Seminars, technical workshops, and departmental milestones.</p>
+                </div>
+            </div>
+            <div class="grid-3" id="eventsGrid"></div>
+        </div>
+    </section>
+
+    <!-- Contact & Inquiry Section -->
+    <section id="contact" style="background: var(--surface-alt);">
+        <div class="container">
+            <div class="section-head">
+                <div>
+                    <h2>Department Inquiry & Contact</h2>
+                    <p> Engineering Block A, 2nd Floor • mca-office@university.edu</p>
+                </div>
+            </div>
+            <form id="contactForm" class="card form-grid" novalidate>
+                <div class="field">
+                    <label for="fullName">Full Name *</label>
+                    <input type="text" id="fullName" placeholder="e.g. Ananya Das">
+                    <span class="error-msg" id="errName">Please enter at least 2 characters.</span>
+                </div>
+                <div class="field">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" placeholder="e.g. ananya@example.edu">
+                    <span class="error-msg" id="errEmail">Please enter a valid email address.</span>
+                </div>
+                <div class="field">
+                    <label for="topic">Inquiry Category</label>
+                    <select id="topic">
+                        <option value="admissions">Admissions & Enrollment</option>
+                        <option value="courses">Course Curriculum & Syllabus</option>
+                        <option value="research">Research Opportunities</option>
+                        <option value="placements">Placements & Internships</option>
+                        <option value="other">Other Inquiries</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="message">Message *</label>
+                    <textarea id="message" rows="3" placeholder="How can our department assist you?"></textarea>
+                    <span class="error-msg" id="errMsg">Message must be at least 10 characters.</span>
+                </div>
+                <button type="submit" class="btn btn-primary" style="justify-self: start;">Submit Inquiry</button>
+                <div id="formSuccess" class="success-box"></div>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">© 2026 Department of Computer Applications • OUTR</div>
+    </footer>
+
+    <!-- Lightweight Faculty Profile Modal -->
+    <div class="modal-backdrop" id="facultyModal" role="dialog" aria-modal="true">
+        <div class="modal-box" id="modalBody"></div>
+    </div>
+
+    <script>
+        const COURSES = [
+            { title: "Programming", desc: "Problem-solving fundamentals, structured & object-oriented programming in C/C++ and Python, memory management, and modular design.", topics: ["Control Flow & Recursion", "OOP & Memory Pointers", "Debugging & Unit Testing"] },
+            { title: "Data Structure",  desc: "Design, implementation, and asymptotic complexity analysis of linear and non-linear data structures for efficient data manipulation.", topics: ["Trees, Heaps & Hash Tables", "Graph Traversal & Shortest Paths", "Time & Space Complexity"] },
+            { title: "Database System",  desc: "Relational data modeling, SQL query optimization, normalization, transaction ACID properties, and NoSQL storage engines.", topics: ["ER Modeling & Normalization", "SQL & Indexing Strategies", "Concurrency & Recovery"] },
+            { title: "Operating System", desc: "Internals of modern operating systems including process scheduling, multithreading, virtual memory paging, and file system architecture.", topics: ["CPU Scheduling & Deadlocks", "Virtual Memory & Paging", "Kernel Synchronization"] },
+            { title: "Computer Network",  desc: "Layered network architecture, TCP/IP protocol suite, routing algorithms, congestion control, and socket-level network programming.", topics: ["OSI & TCP/IP Protocols", "Routing & Switching", "Socket Programming & DNS"] },
+            { title: "Software Engineering", desc: "End-to-end software development lifecycle, Agile workflows, system architecture patterns, version control, and automated CI/CD pipelines.", topics: ["Agile & Scrum Methodologies", "Design Patterns & UML", "Automated Testing & DevOps"] },
+            { title: "Web Technologies",  desc: "Full-stack web application engineering covering semantic HTML5, responsive CSS, modern JavaScript, RESTful APIs, and web security.", topics: ["Responsive Frontend Architecture", "REST APIs & Backend Services", "Authentication & Web Security"] },
+            { title: "Project Work", desc: "Team-based capstone engineering project under faculty mentorship, emphasizing system design, implementation, documentation, and live defense.", topics: ["Problem Formulation & Design", "Iterative Prototype Build", "Technical Report & Demo"] }
+        ];
+
+        const FACULTY = [
+            { id: 1, name: "Dr. Achyutananda Das", role: "Professor & Chair", area: "AI/ML", initials: "AD", office: "Turing 412", hours: "Tue/Thu 2-4 PM", email: "a.das@university.edu", bio: "Leads the Trustworthy AI Lab focusing on neuro-symbolic reasoning and verifiable neural networks.", pub: "Verifiable Reasoning in Multimodal Models (NeurIPS 2025)" },
+            { id: 2, name: "Dr. Sanjay Bhattacharya", role: "Associate Professor", area: "Security", initials: "SB", office: "Turing 308", hours: "Mon/Wed 1-3 PM", email: "s.bhattacharya@university.edu", bio: "Researches post-quantum cryptographic protocols, zero-knowledge proofs, and confidential computing.", pub: "Lattice-Based ZK Proofs at Hardware Speed (IEEE S&P 2025)" },
+            { id: 3, name: "Dr. Priya Nair", role: "Professor of Systems", area: "Systems", initials: "PN", office: "Turing 425", hours: "Wed 10 AM-12 PM", email: "p.nair@university.edu", bio: "Directs the Green Cloud Lab optimizing disaggregated memory and carbon-aware cluster scheduling.", pub: "Carbon-Aware Scheduling for AI Clusters (OSDI 2024)" },
+            { id: 4, name: "Dr. Ashok Mohaptra", role: "Assistant Professor", area: "AI/ML", initials: "AM", office: "Turing 219", hours: "Fri 11 AM-1 PM", email: "a.mohaptra@university.edu", bio: "Focuses on streaming graph analytics, causal inference, and privacy-preserving federated learning.", pub: "Differentially Private Graph Synthesis (SIGMOD 2025)" },
+            { id: 5, name: "Dr. Rakesh Kumar", role: "Assistant Professor", area: "Systems", initials: "RK", office: "Turing 204", hours: "Thu 3-5 PM", email: "r.kumar@university.edu", bio: "Works on domain-specific MLIR compilers and RISC-V hardware accelerators for sparse inference.", pub: "Automated Sparse Kernel Fusion in MLIR (PLDI 2025)" },
+            { id: 6, name: "Dr. Sunita Agarwal", role: "Associate Professor", area: "Security", initials: "SA", office: "Turing 315", hours: "Tue 10 AM-12 PM", email: "s.agarwal@university.edu", bio: "Specializes in microarchitectural side-channel defense and formal verification of OS kernels.", pub: "Eliminating Cache Side-Channels in Enclaves (CCS 2024)" }
+        ];
+
+        const EVENTS = [
+            { id: "e1", tag: "Seminar", date: "Dec 05, 2026 • 3:30 PM", title: "Distinguished Lecture: Scaling Test-Time AI Reasoning", loc: "Turing Auditorium", seats: 24, rsvp: false },
+            { id: "e2", tag: "Workshop", date: "Dec 12, 2026 • 10:00 AM", title: "Hands-On Bootcamp: GPU Kernel Programming in Triton", loc: "Systems Lab 205", seats: 12, rsvp: false },
+            { id: "e3", tag: "Notice", date: "Dec 18, 2026", title: "Spring 2027 Course Registration & Advising Window Opens", loc: "Student Academic Portal", seats: null, rsvp: false }
+        ];
+
+        // 1. Theme Toggle
+        const themeBtn = document.getElementById("themeToggle");
+        const setTheme = (dark) => {
+            document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+            themeBtn.textContent = dark ? "☀️ Light" : "🌙 Dark";
+            localStorage.setItem("cse-theme", dark ? "dark" : "light");
+        };
+        setTheme(localStorage.getItem("cse-theme") === "dark");
+        themeBtn.onclick = () => setTheme(document.documentElement.getAttribute("data-theme") !== "dark");
+
+        // 2. Render Courses Offered
+        const renderCourses = () => {
+            document.getElementById("coursesGrid").innerHTML = COURSES.map(c => `
+                <article class="card">
+                    <h3 style="font-size: 1.12rem;">${c.title}</h3>
+                    <p style="color: var(--muted); font-size: 0.9rem; margin-top: 0.5rem;">${c.desc}</p>
+                    <ul class="clean-list">${c.topics.map(t => `<li>${t}</li>`).join("")}</ul>
+                </article>
+            `).join("");
+        };
+
+        // 3. Render & Filter Faculty + Profile Modal
+        let activeArea = "All", searchQuery = "";
+        const renderFaculty = () => {
+            const list = FACULTY.filter(f =>
+                (activeArea === "All" || f.area === activeArea) &&
+                (f.name.toLowerCase().includes(searchQuery) || f.bio.toLowerCase().includes(searchQuery))
+            );
+            document.getElementById("facultyGrid").innerHTML = list.length ? list.map(f => `
+                <article class="card" style="cursor: pointer;" onclick="openFaculty(${f.id})">
+                    <div class="faculty-top">
+                        <div class="avatar">${f.initials}</div>
+                        <div>
+                            <span class="pill" style="margin-bottom: 0.25rem;">${f.area}</span>
+                            <h3 style="font-size: 1.05rem;">${f.name}</h3>
+                            <small style="color: var(--muted);">${f.role}</small>
+                        </div>
+                    </div>
+                    <p style="font-size: 0.88rem; color: var(--muted);">${f.bio}</p>
+                    <div style="margin-top: 0.9rem; font-size: 0.82rem; font-weight: 600; color: var(--primary);">View Profile & Publications →</div>
+                </article>
+            `).join("") : `<p style="color: var(--muted);">No faculty members match your search criteria.</p>`;
+        };
+        document.getElementById("facultySearch").oninput = (e) => { searchQuery = e.target.value.toLowerCase().trim(); renderFaculty(); };
+        document.querySelectorAll(".filter-btn").forEach(btn => btn.onclick = () => {
+            activeArea = btn.dataset.area;
+            document.querySelectorAll(".filter-btn").forEach(b => b.classList.toggle("active", b === btn));
+            renderFaculty();
+        });
+
+        const modal = document.getElementById("facultyModal");
+        window.openFaculty = (id) => {
+            const f = FACULTY.find(x => x.id === id);
+            document.getElementById("modalBody").innerHTML = `
+                <span class="pill">${f.area}</span>
+                <h3 style="font-size: 1.35rem; margin-bottom: 0.2rem;">${f.name}</h3>
+                <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 1rem;">${f.role} • ${f.office}</p>
+                <p style="font-size: 0.92rem; margin-bottom: 1rem;">${f.bio}</p>
+                <div style="background: var(--surface-alt); padding: 0.85rem; border-radius: 12px; font-size: 0.84rem; margin-bottom: 1.2rem;">
+                    <strong>Office Hours:</strong> ${f.hours}<br>
+                    <strong>Email:</strong> ${f.email}<br>
+                    <strong>Recent Paper:</strong> ${f.pub}
+                </div>
+                <button class="btn btn-primary" onclick="modal.classList.remove('open')">Close Profile</button>
+            `;
+            modal.classList.add("open");
+        };
+        modal.onclick = (e) => { if (e.target === modal) modal.classList.remove("open"); };
+
+        // 4. Render Events with Interactive RSVP
+        const renderEvents = () => {
+            document.getElementById("eventsGrid").innerHTML = EVENTS.map(ev => `
+                <article class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+                    <div>
+                        <span class="pill">${ev.tag} • ${ev.date}</span>
+                        <h3 style="font-size: 1.05rem; margin-bottom: 0.45rem;">${ev.title}</h3>
+                        <p style="font-size: 0.85rem; color: var(--muted); margin-bottom: 1rem;">📍 ${ev.loc}</p>
+                    </div>
+                    ${ev.seats !== null ? `
+                        <div style="display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--border); padding-top: 0.85rem;">
+                            <small style="color: var(--muted);">${ev.seats} seats left</small>
+                            <button class="btn ${ev.rsvp ? 'btn-outline' : 'btn-primary'}" style="padding: 0.45rem 0.9rem; font-size: 0.82rem; ${ev.rsvp ? 'color: var(--primary); border-color: var(--primary);' : ''}" onclick="toggleRsvp('${ev.id}')">
+                                ${ev.rsvp ? '✓ Registered' : 'RSVP Now'}
+                            </button>
+                        </div>
+                    ` : `<small style="color: var(--primary); font-weight: 600;">Academic Notice</small>`}
+                </article>
+            `).join("");
+        };
+        window.toggleRsvp = (id) => {
+            const ev = EVENTS.find(e => e.id === id);
+            ev.rsvp = !ev.rsvp;
+            ev.seats += ev.rsvp ? -1 : 1;
+            renderEvents();
+        };
+
+        // 5. Contact Form Instant Validation
+        document.getElementById("contactForm").onsubmit = (e) => {
+            e.preventDefault();
+            const name = document.getElementById("fullName").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const msg = document.getElementById("message").value.trim();
+            const okName = name.length >= 2;
+            const okEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+            const okMsg = msg.length >= 10;
+
+            document.getElementById("errName").style.display = okName ? "none" : "block";
+            document.getElementById("errEmail").style.display = okEmail ? "none" : "block";
+            document.getElementById("errMsg").style.display = okMsg ? "none" : "block";
+
+            if (okName && okEmail && okMsg) {
+                const box = document.getElementById("formSuccess");
+                box.style.display = "block";
+                box.textContent = `Thank you, ${name}! Your inquiry has been received (Ref #CSE-${Math.floor(1000 + Math.random() * 9000)}).`;
+                e.target.reset();
+            }
+        };
+
+        renderCourses();
+        renderFaculty();
+        renderEvents();
+    </script>
+</body>
+
+</html>
